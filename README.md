@@ -136,6 +136,35 @@ target 'MyApp' do
 end
 ```
 
+## Pre-built binary (xcframework)
+
+Pushing a `v*` tag or manually dispatching the `release-xcframework` workflow
+publishes `AliyunpanSDK.xcframework.zip` on the release of that tag (dynamic,
+`BUILD_LIBRARY_FOR_DISTRIBUTION=YES`, dSYMs included, three slices: ios-arm64 /
+ios-arm64_x86_64-simulator / macos-arm64_x86_64). tvOS and visionOS are not
+shipped. The release notes contain a ready-to-paste `binaryTarget(url:checksum:)`
+snippet.
+
+```swift
+.binaryTarget(
+    name: "AliyunpanSDK",
+    url: "https://github.com/<owner>/aliyunpan-ios-sdk/releases/download/<tag>/AliyunpanSDK.xcframework.zip",
+    checksum: "<sha256 from the release notes>"
+)
+```
+
+The binary is built with Xcode 27, so consuming it requires a toolchain that
+reads `::`-qualified module interfaces (Xcode 27 / Swift 6.4 or newer). The zip
+is not byte-for-byte reproducible across runs, so always pin the checksum that
+the release notes record for the published asset.
+
+To build the same artifact locally:
+
+```sh
+scripts/build-xcframework.sh
+# Output: artifacts/AliyunpanSDK.xcframework.zip + artifacts/checksums.txt
+```
+
 ## 要求
 
 - iOS 13.0+ (CocoaPods)

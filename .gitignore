@@ -136,5 +136,8 @@ xcuserdata
 
 .bundle
 vendor
+# xcframework build output
+artifacts/
+
 # End of https://www.toptal.com/developers/gitignore/api/cocoapods,swift,swiftpm,macos
 n
